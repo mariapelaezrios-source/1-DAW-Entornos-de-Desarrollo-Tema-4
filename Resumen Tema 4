@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Guía Visual - Optimización, Versiones y Documentación</title>
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    margin:40px;
+    background:#f4f6f9;
+    color:#333;
+}
+
+h1,h2,h3{
+    color:#1e3a8a;
+}
+
+.section{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.08);
+    margin-bottom:30px;
+}
+
+.card-container{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.card{
+    flex:1 1 250px;
+    background:#e0e7ff;
+    padding:15px;
+    border-radius:8px;
+}
+
+.diagram{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    margin:20px 0;
+    flex-wrap:wrap;
+}
+
+.box{
+    padding:15px 25px;
+    background:#c7d2fe;
+    border-radius:8px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.arrow{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.branch{
+    text-align:center;
+    margin-top:20px;
+    font-family:monospace;
+    background:#f1f5f9;
+    padding:15px;
+    border-radius:8px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th, td{
+    border:1px solid #ccc;
+    padding:8px;
+    text-align:left;
+}
+
+th{
+    background:#1e3a8a;
+    color:white;
+}
+
+.highlight{
+    background:#dbeafe;
+    padding:10px;
+    border-left:5px solid #1e3a8a;
+    margin:10px 0;
+}
+</style>
+</head>
+<body>
+
+<h1>Guía Visual de Estudio</h1>
+
+<div class="section">
+<h2>1️. Refactorización y Calidad del Código</h2>
+
+<div class="highlight">
+<strong>Refactorizar</strong> = Mejorar la estructura interna SIN cambiar el comportamiento externo.
+</div>
+
+<div class="diagram">
+<div class="box">Refactorización</div>
+<div class="arrow">≠</div>
+<div class="box">Optimización</div>
+</div>
+
+<div class="card-container">
+<div class="card">
+<h3>Refactorización</h3>
+✔ Mejora legibilidad<br>
+✔ Mejora diseño interno<br>
+✔ No cambia funcionalidad
+</div>
+<div class="card">
+<h3>Optimización</h3>
+✔ Mejora rendimiento<br>
+⚠ Puede complicar lectura
+</div>
+</div>
+
+<h3>Limitaciones</h3>
+<ul>
+<li>Bases de datos → Alta dependencia</li>
+<li>Interfaces públicas → Rompen compatibilidad</li>
+<li>Errores graves → Mejor reescribir</li>
+</ul>
+
+<h3>Patrones comunes</h3>
+<div class="card-container">
+<div class="card">Rename</div>
+<div class="card">Extraer método</div>
+<div class="card">Encapsular campos</div>
+<div class="card">Mover clase</div>
+<div class="card">Borrado seguro</div>
+<div class="card">Cambiar parámetros</div>
+</div>
+
+<h3>Ciclo TDD</h3>
+
+<div class="diagram">
+<div class="box">PRUEBA</div>
+<div class="arrow">→</div>
+<div class="box">CÓDIGO MÍNIMO</div>
+<div class="arrow">→</div>
+<div class="box">REFACTORIZAR</div>
+</div>
+
+</div>
+
+<div class="section">
+<h2>2️. Control de Versiones</h2>
+
+<h3>Arquitectura Cliente-Servidor</h3>
+
+<div class="diagram">
+<div class="box">Cliente</div>
+<div class="arrow">⇄</div>
+<div class="box">Repositorio Central</div>
+</div>
+
+<div class="card-container">
+<div class="card"><strong>Repositorio</strong><br>Almacén central</div>
+<div class="card"><strong>Módulo</strong><br>Directorio específico</div>
+<div class="card"><strong>Revisión</strong><br>Cambio guardado</div>
+<div class="card"><strong>Rama</strong><br>Línea paralela</div>
+</div>
+
+<h3>Órdenes básicas</h3>
+<ul>
+<li>checkout</li>
+<li>update</li>
+<li>commit</li>
+<li>abort</li>
+</ul>
+
+<h3>Grafo de Evolución</h3>
+
+<div class="branch">
+v1.0 ───► v1.1 ───► v1.2 (HEAD)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;▼<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v1.1.1 ───► v1.1.2
+</div>
+
+<div class="highlight">
+Delta = Diferencia entre revisiones<br>
+Merge = Fusión de ramas
+</div>
+
+<h3>Gestión de Configuración (IEEE 828)</h3>
+
+<div class="diagram">
+<div class="box">Identificación</div>
+<div class="box">Control</div>
+<div class="box">Auditoría</div>
+<div class="box">Informes</div>
+</div>
+
+<h3>Herramientas</h3>
+<ul>
+<li>CVS</li>
+<li>SVN</li>
+<li>Git</li>
+<li>Mercurial</li>
+<li>Bugzilla</li>
+</ul>
+
+</div>
+
+<div class="section">
+<h2>3️. Documentación del Código</h2>
+
+<div class="highlight">
+Documentar = Explicar el <strong>por qué</strong>, no el qué.
+</div>
+
+<h3>Tipos de comentarios</h3>
+
+<div class="card-container">
+<div class="card">// Comentario de línea</div>
+<div class="card">/* Comentario de bloque */</div>
+<div class="card">/** JavaDoc */</div>
+</div>
+
+<h3>Tabla de Tags JavaDoc</h3>
+
+<table>
+<tr>
+<th>Tipo</th>
+<th>Tag</th>
+<th>Descripción</th>
+</tr>
+<tr>
+<td>Clase</td>
+<td>@author</td>
+<td>Autor/a</td>
+</tr>
+<tr>
+<td>Clase</td>
+<td>@version</td>
+<td>Número de versión</td>
+</tr>
+<tr>
+<td>Método</td>
+<td>@param</td>
+<td>Parámetros</td>
+</tr>
+<tr>
+<td>Método</td>
+<td>@return</td>
+<td>Valor devuelto</td>
+</tr>
+<tr>
+<td>Método</td>
+<td>@throws</td>
+<td>Excepciones</td>
+</tr>
+<tr>
+<td>Todos</td>
+<td>@see</td>
+<td>Referencia cruzada</td>
+</tr>
+</table>
+
+</div>
+
+</body>
+</html>
